@@ -6,7 +6,7 @@ branches:
 - name: next-spec
   prerelease: true
 - name: next-major
-  prerelease: true
+  prerelease: rc
 - name: next-major-spec
   prerelease: true
 - name: beta
