@@ -1,0 +1,131 @@
+{
+  "asyncapi": "3.0.0",
+  "info": {
+    "title": "SQS bindings",
+    "version": "1.0.0",
+    "description": "Uses an SQS 0.3.0 policy principal object, with and without bindingVersion, and an SQS 0.2.0 binding."
+  },
+  "channels": {
+    "Orders": {
+      "address": "orders",
+      "bindings": {
+        "sqs": {
+          "queue": {
+            "name": "orders",
+            "fifoQueue": false,
+            "policy": {
+              "statements": [
+                {
+                  "effect": "Allow",
+                  "principal": {
+                    "AWS": "arn:aws:iam::123456789012:role/order-service"
+                  },
+                  "action": "sqs:SendMessage"
+                }
+              ]
+            }
+          },
+          "bindingVersion": "0.3.0"
+        }
+      }
+    },
+    "OrdersDefaultBinding": {
+      "address": "orders",
+      "bindings": {
+        "sqs": {
+          "queue": {
+            "name": "orders",
+            "fifoQueue": false,
+            "policy": {
+              "statements": [
+                {
+                  "effect": "Allow",
+                  "principal": {
+                    "AWS": "arn:aws:iam::123456789012:role/order-service"
+                  },
+                  "action": "sqs:SendMessage"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "OrdersBinding020": {
+      "address": "orders",
+      "bindings": {
+        "sqs": {
+          "bindingVersion": "0.2.0",
+          "queue": {
+            "name": "orders",
+            "fifoQueue": false,
+            "policy": {
+              "statements": [
+                {
+                  "effect": "Allow",
+                  "principal": "arn:aws:iam::123456789012:role/order-service",
+                  "action": "sqs:SendMessage"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "operations": {
+    "SendOrder": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/Orders"
+      },
+      "bindings": {
+        "sqs": {
+          "queues": [
+            {
+              "name": "orders",
+              "policy": {
+                "statements": [
+                  {
+                    "effect": "Allow",
+                    "principal": {
+                      "AWS": "arn:aws:iam::123456789012:role/order-service"
+                    },
+                    "action": "sqs:SendMessage"
+                  }
+                ]
+              }
+            }
+          ],
+          "bindingVersion": "0.3.0"
+        }
+      }
+    },
+    "SendOrderDefaultBinding": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/OrdersDefaultBinding"
+      },
+      "bindings": {
+        "sqs": {
+          "queues": [
+            {
+              "name": "orders",
+              "policy": {
+                "statements": [
+                  {
+                    "effect": "Allow",
+                    "principal": {
+                      "AWS": "arn:aws:iam::123456789012:role/order-service"
+                    },
+                    "action": "sqs:SendMessage"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}
