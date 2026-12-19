@@ -70,6 +70,8 @@ function bindingSchemes(ajv) {
 
   ajv.addSchema(require('@bindings/sqs/0.2.0/channel.json'));
   ajv.addSchema(require('@bindings/sqs/0.2.0/operation.json'));
+  ajv.addSchema(require('@bindings/sqs/0.3.0/channel.json'));
+  ajv.addSchema(require('@bindings/sqs/0.3.0/operation.json'));
 
   ajv.addSchema(require('@bindings/websockets/0.1.0/channel.json'));
 
