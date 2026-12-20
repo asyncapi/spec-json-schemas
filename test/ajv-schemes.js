@@ -60,6 +60,8 @@ function bindingSchemes(ajv) {
 
   ajv.addSchema(require('@bindings/sns/0.1.0/channel.json'));
   ajv.addSchema(require('@bindings/sns/0.1.0/operation.json'));
+  ajv.addSchema(require('@bindings/sns/0.2.0/channel.json'));
+  ajv.addSchema(require('@bindings/sns/0.2.0/operation.json'));
 
   ajv.addSchema(require('@bindings/solace/0.2.0/operation.json'));
   ajv.addSchema(require('@bindings/solace/0.2.0/server.json'));

@@ -229,7 +229,7 @@
     "sns": {
       "properties": {
         "bindingVersion": {
-          "enum": ["0.1.0"]
+          "enum": ["0.2.0", "0.1.0"]
         }
       },
       "allOf": [
@@ -243,7 +243,20 @@
             }
           },
           "then": {
-            "$ref": "http://asyncapi.com/bindings/sns/0.1.0/operation.json"
+            "$ref": "http://asyncapi.com/bindings/sns/0.2.0/operation.json"
+          }
+        },
+        {
+          "if": {
+            "required": [ "bindingVersion" ],
+            "properties": {
+              "bindingVersion": {
+                "const": "0.2.0"
+              }
+            }
+          },
+          "then": {
+            "$ref": "http://asyncapi.com/bindings/sns/0.2.0/operation.json"
           }
         },
         {
