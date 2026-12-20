@@ -1,0 +1,140 @@
+{
+  "asyncapi": "3.0.0",
+  "info": {
+    "title": "SNS bindings",
+    "version": "1.0.0",
+    "description": "Uses an SNS 0.2.0 policy principal object, resource and condition, with and without bindingVersion, and an SNS 0.1.0 binding."
+  },
+  "channels": {
+    "UserSignedUp": {
+      "address": "user-signedup",
+      "bindings": {
+        "sns": {
+          "name": "user-signedup",
+          "policy": {
+            "statements": [
+              {
+                "effect": "Allow",
+                "principal": {
+                  "AWS": "arn:aws:iam::123456789012:role/user-service"
+                },
+                "action": "sns:Publish",
+                "resource": "arn:aws:sns:us-east-1:123456789012:user-signedup",
+                "condition": {
+                  "StringEquals": {
+                    "aws:SourceAccount": "123456789012"
+                  }
+                }
+              }
+            ]
+          },
+          "bindingVersion": "0.2.0"
+        }
+      }
+    },
+    "UserSignedUpDefaultBinding": {
+      "address": "user-signedup",
+      "bindings": {
+        "sns": {
+          "name": "user-signedup",
+          "policy": {
+            "statements": [
+              {
+                "effect": "Allow",
+                "principal": {
+                  "Service": "events.amazonaws.com"
+                },
+                "action": "sns:Publish",
+                "resource": "arn:aws:sns:us-east-1:123456789012:user-signedup"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "UserSignedUpBinding010": {
+      "address": "user-signedup",
+      "bindings": {
+        "sns": {
+          "bindingVersion": "0.1.0",
+          "name": "user-signedup",
+          "policy": {
+            "statements": [
+              {
+                "effect": "Allow",
+                "principal": "arn:aws:iam::123456789012:role/user-service",
+                "action": "sns:Publish"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "operations": {
+    "SendUserSignedUp": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/UserSignedUp"
+      },
+      "bindings": {
+        "sns": {
+          "consumers": [
+            {
+              "protocol": "sqs",
+              "endpoint": {
+                "name": "user-signedup-queue"
+              },
+              "rawMessageDelivery": false
+            }
+          ],
+          "bindingVersion": "0.2.0"
+        }
+      }
+    },
+    "ReceiveUserSignedUpDefaultBinding": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/UserSignedUpDefaultBinding"
+      },
+      "bindings": {
+        "sns": {
+          "consumers": [
+            {
+              "protocol": "sqs",
+              "endpoint": {
+                "arn": "arn:aws:sqs:us-east-1:123456789012:user-signedup-queue"
+              },
+              "rawMessageDelivery": true,
+              "redrivePolicy": {
+                "deadLetterQueue": {
+                  "name": "user-signedup-queue-dlq"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "SendUserSignedUpBinding010": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/UserSignedUpBinding010"
+      },
+      "bindings": {
+        "sns": {
+          "bindingVersion": "0.1.0",
+          "consumers": [
+            {
+              "protocol": "sqs",
+              "endpoint": {
+                "name": "user-signedup-queue"
+              },
+              "rawMessageDelivery": false
+            }
+          ]
+        }
+      }
+    }
+  }
+}
